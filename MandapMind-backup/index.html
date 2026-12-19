@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MandapMind • Winter reception</title>
+<style>
+body{margin:0;background:#faf6ef;color:#372339;font:15px/1.5 system-ui}header{background:#391c35;color:#fff4df;padding:20px 5%;font:26px Georgia}small{font:12px system-ui;letter-spacing:1px}header small{float:right;margin-top:9px}main{max-width:1150px;margin:auto;padding:2% 4%}h1,h2{font:normal 32px Georgia;margin:15px 0}h2{font-size:23px}button{cursor:pointer;padding:12px;border:none;border-radius:9px;background:#762846;color:white;font-weight:bold;margin:2px}button:disabled{opacity:.45;cursor:default}#reset{background:#ede3da;color:inherit}section{display:grid;grid-template-columns:3fr 1fr;gap:18px}article,aside{background:white;padding:18px;border-radius:20px;border:1px solid #eaded4}#hall{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}#hall button{padding:7px 0;color:#403144;border-radius:18px;background:#fbeacd}#hall .cool{background:#e3eff7}#hall .access{background:#d6f1e7}#hall .off{background:#eee;color:#888}#hall .active{outline:2px solid #9d264a}#hall span{display:block;font:11px system-ui}#stats{font:bold 18px system-ui;margin:20px 0;color:#762846}.stage{text-align:center;letter-spacing:3px;font-size:11px;background:#f6eef3;padding:8px;border-radius:10px;margin:12px auto;width:55%}p{font-size:14px}#info{padding:10px;background:#faf6ef;border-radius:10px} @media(max-width:850px){section{display:block}#hall{grid-template-columns:repeat(6,1fr)}aside{margin-top:12px}header small{display:none}}
+</style>
+<header>✦ MandapMind <small>WINTER RECEPTION • LOCAL DEMO</small></header>
+<main><h1>Reception seating</h1>
+<button id="add">+ Late family of 8</button> <button id="wind">Close T1 & T2 · Cold draught</button> <button id="reset">Reset plan</button>
+<div id="stats" aria-live="polite"></div>
+<section><article><div class="stage">WEDDING STAGE</div><div id="hall"></div><div class="stage">ENTRANCE</div>
+<p>A · Accessible and warm &nbsp; W · Warm &nbsp; C · Cooler &nbsp; × · Closed</p>
+Select any table to see its families. Each table seats 10.</article>
+<aside><h2>Table details</h2><div id="info"></div><h2>Last change</h2><div id="changes"></div><h2>House rules</h2>Keep families together. Reserve accessible seating for those who need it. Keep families 17 and 18 apart. Guests requiring warmth stay away from cool tables.</aside></section>
+<p>Simulated guest list · 44 tables · 440 places before closures · Changes last until refresh.</p></main>
+<script src="solver.js"></script><script>
+const el=id=>document.getElementById(id)
+let p,late=false,closed=[]
+function show(t){
+ document.querySelectorAll('#hall button').forEach(b=>b.classList.toggle('active',b.value==t.id))
+ el('info').innerHTML='<b>T'+t.id+' · '+(t.closed?'Closed':t.used+'/10')+'</b>'+t.groups.map(f=>'<p>Family '+f.id+' · '+f.size+' guests'+(f.access?'<br>Needs wheelchair access':'')+(f.warm?'<br>Needs warmth':'')+'</p>').join('')
+}
+function render(){
+ p=plan(late,closed,p?.seats)
+ const n=p.waiting.reduce((s,f)=>s+f.size,0)
+ el('stats').textContent=(p.total-n)+' seated   ·   '+n+' waiting   ·   '+p.moves.reduce((s,m)=>s+m.size,0)+' moved   ·   '+(440-10*closed.length-p.total+n)+' open places'
+ el('add').disabled=late;el('wind').disabled=!!closed.length
+ el('hall').replaceChildren()
+ for(const t of p.tables){
+  const b=document.createElement('button')
+  b.value=t.id;b.className=t.closed?'off':t.access?'access':t.warm?'':'cool'
+  b.innerHTML='T'+t.id+'<span>'+(t.closed?'×':(t.access?'A':t.warm?'W':'C')+' '+t.used+'/10')+'</span>'
+  b.onclick=()=>show(t);el('hall').append(b)
+ }
+ el('changes').innerHTML=(p.moves.map(m=>'<p>Family '+m.family+' · T'+m.from+' → T'+m.to+'<br>Cold draught at T'+m.from+'</p>').join('')||'No existing guests moved.')+p.waiting.map(f=>'<p>Review family '+f.id+' manually.</p>').join('')
+ show(p.tables[(p.moves[0]?.to||p.seats[81]||1)-1])
+}
+el('add').onclick=()=>{late=true;render()}
+el('wind').onclick=()=>{closed=[1,2];render()}
+el('reset').onclick=()=>{p=null;late=false;closed=[];render()}
+render()
+</script></html>

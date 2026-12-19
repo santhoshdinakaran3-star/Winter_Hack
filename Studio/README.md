@@ -1,0 +1,4 @@
+MandapMind | Winter wedding studio
+Extract the entire archive. Open index.html in Chrome or Edge. All assets are local. WebGL enables the tour. Scroll from the stage to the reception, use arrows for other viewpoints, then open the floor plan. Try adding the late family, closing two tables and finding family 81. Refresh resets changes.
+The design is an original schematic concept, not a surveyed hall. The 3D model illustrates the room. Interactive assignments appear on the 2D plan. The solver uses synthetic groups, fits whole families and preserves valid previous assignments. It does not guarantee global optimality.
+Run node test.js to verify the example scenarios. No build step, account or server required. Backend integration is deferred. Three.js and font licenses are in vendor. Disclose ChatGPT assistance in your hackathon writeup.
