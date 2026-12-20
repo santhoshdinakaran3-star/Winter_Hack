@@ -256,7 +256,7 @@ function chatPage() {
     [
       ...(location.protocol === "https:"
         ? []
-        : [["auto", "Ollama + local fallback"]]),
+        : [["auto", "Ollama + local fallback"], ["strands", "Strands + Ollama · local AI"]]),
       ["local", "Local classifier only"],
       ["aws", "AWS Bedrock · paid usage"],
     ]

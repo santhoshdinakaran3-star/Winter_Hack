@@ -96,12 +96,37 @@ async function ollama(s) {
   if (!response.ok) throw Error("Ollama HTTP " + response.status);
   return JSON.parse((await response.json()).message.content).actions;
 }
+async function strands(text) {
+  const path = require("node:path");
+  const python = process.env.MM_PYTHON || path.join(__dirname, ".venv",
+    process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
+  const model = process.env.OLLAMA_MODEL || "qwen2.5:0.5b";
+  return new Promise((resolve, reject) => {
+    const child = require("node:child_process").execFile(
+      python, [path.join(__dirname, "strands_agent.py")],
+      { timeout: 110000, windowsHide: true, maxBuffer: 256 * 1024 },
+      (err, stdout) => {
+        if (err) return reject(err);
+        try { resolve(JSON.parse(stdout)); } catch (e) { reject(e); }
+      });
+    child.stdin.on("error", reject);
+    child.stdin.end(JSON.stringify({ text, model, schema }));
+  });
+}
 async function ask(event, text, mode = "auto", call = ollama) {
   if (typeof text !== "string" || !text.trim() || text.length > 500)
     throw Error("Use a request of 1–500 characters.");
   let via = "Local classifier",
     actions;
-  if (mode === "aws") {
+  if (mode === "strands") {
+    try {
+      actions = await strands(text);
+      via = "Strands + Ollama · " + (process.env.OLLAMA_MODEL || "qwen2.5:0.5b");
+    } catch {
+      return { via: "Strands unavailable", answer:
+        "Open Ollama and run setup-strands.cmd. No change made. You can select Local classifier only." };
+    }
+  } else if (mode === "aws") {
     try {
       actions = await bedrock(text);
       via = "Amazon Bedrock";

@@ -49,3 +49,18 @@ Model output is restricted to seating intents. The assistant validates IDs again
 ## Operating limits
 
 Single shared manager, no self-service guest portal. The API checks credentials and same-origin writes. Public AWS deployment incurs request costs even for failed logins. Rate limits reduce bursts but do not cap spend. The IAM policy restricts data access to one table and model invocation to one model. Avoid sharing the password. A production rollout needs per-user identity, roles, data retention policy, monitoring and backups.
+
+## Local Strands path
+
+```mermaid
+flowchart LR
+  UI[AI planner] --> Node[Local Node API]
+  Node --> Agent[Strands Agent]
+  Agent --> Model[Ollama on loopback]
+  Model --> Check[JSON and ID checks]
+  Check --> Solver[Seating solver]
+  Solver --> Preview[Review proposal]
+  Preview -->|Manager approves| Save[Versioned event save]
+```
+
+Each message starts a fresh Python process and passes the prompt, action schema and model name through stdin. The agent has no tools or event history. Ollama receives the instruction and action format locally. Node checks identifiers and computes proposed assignments from the current event. The manager must review the meaning of the proposed instruction, as a model can misinterpret it. A failed Strands invocation returns no proposal. Only the separate direct Ollama mode falls back automatically. The AWS Lambda package does not run the Python agent.

@@ -16,6 +16,25 @@ Use Node.js 20.20+ and npm in this directory. No cloud credentials are needed fo
 
 Open http://127.0.0.1:5173/events. On Windows, start.cmd also installs dependencies and launches the app. Do not open index.html directly.
 
+## Strands Agents with local Ollama
+
+Install Python 3.12 and [Ollama](https://ollama.com/download/windows). Open Ollama and stop any old MandapMind server. Run these commands from MandapMind-Pro on Windows.
+
+    npm ci
+    .\setup-strands.cmd
+
+Setup creates a Python environment, installs the SDK, pulls qwen2.5:0.5b, runs a real preview check and launches the app. On later runs use start.cmd with Ollama running. In AI planner select **Strands + Ollama · local AI** under Interpreter. Enter **Close tables 1 and 2**. Confirm the reply names Strands before reviewing and applying changes. For a larger model set OLLAMA_MODEL to qwen2.5:3b before setup and on later launches.
+
+On Linux or macOS with Ollama running and Node dependencies installed:
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements-strands.txt
+    ollama pull qwen2.5:0.5b
+    node check-strands.cjs
+    npm start
+
+The test uses an isolated 400-person fixture. Expect 20 moves and zero waiting. Run it separately from npm test. No AWS keys are needed. Use fictional data and verify suggestions before approval.
+
 ## Reproduce the winter challenge
 
 1. Create a wedding with the 400-person sample. Choose a stage and click a table in the 3D tour.
@@ -32,7 +51,7 @@ Open http://127.0.0.1:5173/events. On Windows, start.cmd also installs dependenc
 |---|---|---|
 | UI and API | Node on loopback | API Gateway HTTP API and Lambda |
 | Persistence | Versioned event files | DynamoDB conditional writes |
-| AI | Local intent classifier, optional Ollama or Bedrock CLI | Local classifier in Lambda, optional Bedrock Converse |
+| AI | Local intent classifier, optional Strands + Ollama, direct Ollama or Bedrock CLI | Local classifier in Lambda, optional Bedrock Converse |
 | Operational evidence | AWS Lambda Powertools metrics in the terminal and Audit page | Same metrics emitted to CloudWatch Logs |
 | Access | Single local organiser | HTTPS and a single manager credential |
 

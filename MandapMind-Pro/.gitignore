@@ -6,3 +6,6 @@ node_modules/
 *.pem
 *.key
 *.log
+
+.venv/
+__pycache__/
