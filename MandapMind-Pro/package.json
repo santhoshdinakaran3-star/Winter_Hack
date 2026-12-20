@@ -1,0 +1,14 @@
+{
+  "name": "mandapmind-pro",
+  "private": true,
+  "scripts": {
+    "dev": "node serve.cjs",
+    "test": "node test.js && node verify.cjs && node integration.cjs && node cloud-test.cjs",
+    "start": "node serve.cjs",
+    "build": "node deploy.cjs --build-only",
+    "deploy": "node deploy.cjs"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/metrics": "2.37.0"
+  }
+}

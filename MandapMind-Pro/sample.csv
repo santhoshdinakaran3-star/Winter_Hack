@@ -1,0 +1,5 @@
+id,name,family,access,warm
+1,Anjali Raman,1,true,true
+2,Meera Raman,1,false,false
+3,Vijay Bose,2,false,false
+4,Uma Nair,3,false,true

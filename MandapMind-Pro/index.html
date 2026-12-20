@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>MandapMind — Winter wedding studio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <a href="/" class="brand"
+      ><svg
+        viewBox="0 0 52 44"
+        width="43"
+        fill="none"
+        stroke="#a47739"
+        stroke-width="1.8"
+      >
+        <path
+          d="M26 39Q3 39 2 17Q24 18 26 39Q48 39 50 17Q28 18 26 39ZM26 39Q8 21 26 2Q44 21 26 39ZM11 18L11 9L19 14M41 18V9L33 14"
+        /></svg
+      >MandapMind</a
+    >
+    <nav>
+      <a href="/">Overview</a><a href="#tour">Venue tour</a
+      ><a href="#studio" data-tab="Venues">Venues</a
+      ><a href="#studio" data-tab="Invitations">Invitations</a>
+    </nav>
+    <a class="btn" href="#studio">Open planner　↗</a>
+  </header>
+  <main id="home">
+    <div class="sticky">
+      <canvas aria-label="Three dimensional floral wedding stage"></canvas>
+    </div>
+    <section class="hero">
+      <div>
+        <label>✦　 WINTER WEDDING STUDIO</label>
+        <h1>Every guest,<br /><i>perfectly placed.</i></h1>
+        <p>
+          Plan a warm welcome for 400 guests. Keep families together and adapt
+          the seating as your celebration changes.
+        </p>
+        <a class="btn" href="#studio">Plan the seating　 →</a>
+        <a href="#tour" class="link">Explore in 3D</a>
+      </div>
+      <footer>
+        <a href="#tour">↓　 SCROLL TO EXPLORE</a
+        ><span>01　 ───　 THE MANDAP</span>
+      </footer>
+    </section>
+    <section id="tour">
+      <label>02　 /　 THE RECEPTION</label>
+      <div class="controls">
+        <button data-turn="-.45" aria-label="Rotate left">←</button>
+        <a class="btn" href="#studio">Open the studio　↓</a>
+        <button data-turn=".45" aria-label="Rotate right">→</button>
+      </div>
+    </section>
+  </main>
+  <section id="studio">
+    <div class="heading">
+      <div>
+        <label>RECEPTION　/　 LOCAL WORKSPACE</label>
+        <h2 id="title"></h2>
+      </div>
+      <div id="save"></div>
+    </div>
+    <div id="tabs"></div>
+    <div id="app"></div>
+    <div id="note" role="status"></div>
+  </section>
+  <dialog id="modal"></dialog>
+  <script src="/vendor/three.js"></script>
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/vendor/papa.js"></script>
+  <script src="/engine.js"></script>
+  <script src="/app.js"></script>
+  <script src="/scene.js"></script>
+  <script src="/manager.js"></script>
+</html>

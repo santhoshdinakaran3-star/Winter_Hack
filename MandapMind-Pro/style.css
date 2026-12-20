@@ -1,0 +1,821 @@
+@font-face {
+  font-family: dm;
+  src: url(vendor/1.ttf);
+}
+@font-face {
+  font-family: pf;
+  src: url(vendor/6.ttf);
+}
+@font-face {
+  font-family: pf;
+  font-style: italic;
+  src: url(vendor/5.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #fff9f1;
+  color: #4b1829;
+  font:
+    16px dm,
+    sans-serif;
+}
+header,
+nav,
+.brand,
+footer,
+.actions,
+.controls,
+form {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+header,
+footer {
+  justify-content: space-between;
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  padding: 15px 5%;
+  background: #fff9f1ed;
+  border-bottom: 1px solid #69243215;
+  backdrop-filter: blur(10px);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+nav {
+  gap: 40px;
+  font-size: 14px;
+}
+.brand {
+  font: 25px pf;
+  gap: 9px;
+}
+button,
+.btn {
+  background: #74203b;
+  color: white;
+  padding: 15px 24px;
+  border: none;
+  display: inline-block;
+  border-radius: 40px;
+  font: 14px dm;
+  cursor: pointer;
+}
+button:hover,
+.btn:hover {
+  background: #972f50;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+nav a:hover,
+.link:hover {
+  color: #b34862;
+}
+main {
+  background:
+    radial-gradient(ellipse at 75% 32%, #f1c8b6, transparent 48%), #fff9f1;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  pointer-events: none;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 25px 22px #6d342730);
+}
+.hero,
+#tour {
+  position: relative;
+  height: 100vh;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+}
+.hero {
+  margin-top: -100vh;
+}
+label,
+footer,
+.stage {
+  font: bold 11px dm;
+  letter-spacing: 2.1px;
+  color: #986131;
+}
+h1,
+h2,
+h3 {
+  font: clamp(50px, 5.75vw, 110px)/1.09 pf;
+  letter-spacing: -0.05em;
+  margin: 24px 0;
+}
+i {
+  color: #9d3551;
+}
+.hero p {
+  line-height: 1.65;
+  max-width: min(415px, 36vw);
+  color: #695659;
+  margin: 0 0 32px;
+}
+.hero .btn {
+  padding: 18px 27px;
+}
+.link {
+  margin-left: 20px;
+  border-bottom: 1px solid;
+  font-size: 14px;
+}
+footer {
+  position: absolute;
+  bottom: 5%;
+  width: 88%;
+  font-size: 10px;
+}
+#tour {
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 105px 0 4vh;
+}
+.controls button,
+#reset {
+  background: #fff;
+  color: #74203b;
+  border: 1px solid #dbbca8;
+}
+.fallback canvas {
+  background: url(stage.webp) center/cover;
+}
+.fallback [data-turn] {
+  display: none;
+}
+#studio {
+  position: relative;
+  background: #f8efe6;
+  min-height: 100vh;
+  padding: 110px 5% 50px;
+}
+h2 {
+  font-size: 46px;
+  margin: 10px 0 20px;
+}
+.actions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#stats {
+  margin: 20px 0;
+  font-size: 18px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+}
+article,
+aside {
+  background: #fffcf8;
+  border-radius: 20px;
+  padding: 20px;
+}
+#hall {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 12px 7px;
+}
+#hall button {
+  padding: 0;
+  aspect-ratio: 1;
+  background: #fae0b6;
+  color: #512334;
+  border: 3px dotted #fff;
+  font-size: 13px;
+}
+#hall button:hover,
+#hall .active {
+  outline: 2px solid #74203b;
+}
+#hall .cool {
+  background: #c9ddec;
+}
+#hall .access {
+  background: #b9e0cc;
+}
+#hall .off {
+  background: #ddd;
+}
+small {
+  display: block;
+  font-size: 10px;
+}
+.stage {
+  text-align: center;
+  margin: 10px 0 18px;
+}
+.key {
+  font-size: 13px;
+  color: #715e56;
+}
+h3 {
+  font-size: 30px;
+}
+input {
+  width: 100%;
+  min-width: 90px;
+  padding: 12px;
+  border: 1px solid #dabfae;
+  border-radius: 10px;
+}
+form {
+  gap: 5px;
+}
+hr {
+  border: 1px solid #eddcd3;
+  margin: 24px 0;
+}
+@media (max-width: 950px) {
+  nav {
+    display: none;
+  }
+  .columns {
+    display: block;
+  }
+  aside {
+    margin-top: 15px;
+  }
+  #hall {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 799px) {
+  header {
+    padding: 12px 4%;
+    gap: 4px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .btn,
+  button,
+  .hero .btn {
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+  .hero {
+    align-items: start;
+    padding-top: 12vh;
+    text-align: center;
+    justify-content: center;
+  }
+  h1 {
+    font-size: min(11vw, 6vh);
+    margin: 12px 0;
+  }
+  .hero p {
+    max-width: 390px;
+    font-size: 14px;
+    margin: 0 auto 14px;
+  }
+  .link {
+    margin-left: 8px;
+  }
+  footer span {
+    display: none;
+  }
+  footer {
+    justify-content: center;
+    bottom: 3%;
+  }
+  article {
+    padding: 10px;
+  }
+  #hall {
+    gap: 5px;
+  }
+  #hall button {
+    font-size: 11px;
+  }
+  .controls {
+    gap: 10px;
+  }
+  #stats {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.fallback canvas {
+  background: right 4% center / 51% auto no-repeat url(stage.webp);
+}
+@media (max-width: 799px) {
+  .fallback canvas {
+    background: center 85% / 83% auto no-repeat url(stage.webp);
+  }
+}
+#tour label {
+  background: #fff9f1;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+.sticky {
+  overflow: hidden;
+}
+.heading,
+#tabs,
+.row,
+.metrics,
+.deck {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.heading {
+  justify-content: space-between;
+}
+#tabs {
+  padding: 10px 0 18px;
+  gap: 5px;
+  border-bottom: 1px solid #dcc7b8;
+  margin-bottom: 20px;
+}
+#tabs button,
+.light {
+  background: transparent;
+  color: #71253b;
+  border: 1px solid #ddc5b7;
+}
+#tabs button {
+  border: none;
+  padding: 11px 16px;
+}
+#tabs .chosen,
+#tabs button:hover,
+.light:hover {
+  background: #702139;
+  color: white;
+}
+#save,
+.muted {
+  font-size: 13px;
+  color: #755f55;
+}
+.metrics,
+.deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  margin: 16px 0;
+}
+.metrics article,
+.deck article {
+  height: 100%;
+}
+.metrics strong {
+  display: block;
+  font: 32px pf;
+  margin-top: 6px;
+}
+.deck {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.deck article {
+  padding: 25px;
+}
+h3 {
+  margin: 12px 0 16px;
+}
+article,
+aside {
+  line-height: 1.55;
+  min-width: 0;
+}
+button {
+  padding: 12px 19px;
+}
+.row {
+  margin: 12px 0;
+}
+.row input {
+  max-width: 260px;
+}
+input[type="checkbox"] {
+  width: auto;
+  min-width: auto;
+  accent-color: #74203b;
+}
+select {
+  max-width: 100%;
+  padding: 11px;
+  background: white;
+  border: 1px solid #dcbbaf;
+  border-radius: 9px;
+  color: inherit;
+}
+#hall {
+  margin: 18px 0;
+}
+#hall button {
+  border: 2px dotted white;
+}
+#hall .active {
+  box-shadow: 0 0 0 3px #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+td,
+th {
+  padding: 10px;
+  border-bottom: 1px solid #eee2d5;
+}
+.scroll {
+  overflow: auto;
+  max-height: 480px;
+}
+.scroll th {
+  position: sticky;
+  top: 0;
+  background: #fffcf8;
+}
+hr {
+  margin: 12px 0;
+}
+dialog {
+  color: inherit;
+  border: 0;
+  background: #fffaf3;
+  padding: 28px;
+  max-width: min(470px, 90vw);
+  border-radius: 18px;
+}
+dialog::backdrop {
+  background: #35142e88;
+}
+dialog input {
+  margin: 7px 0;
+}
+dialog form {
+  display: block;
+}
+#note {
+  margin: 15px 0;
+}
+#studio {
+  padding-top: 95px;
+  scroll-margin: 0;
+}
+.pass {
+  max-width: 420px;
+  margin: 20px auto;
+  outline: 1px solid #bd9361;
+  outline-offset: -10px;
+  text-align: center;
+  padding: 38px;
+  background:
+    radial-gradient(ellipse at top, #f8ded3, transparent 53%), #fffdf6;
+}
+.pass img {
+  width: 210px;
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+.art {
+  width: 100%;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.graph {
+  width: 100%;
+  max-width: 490px;
+  display: block;
+  margin: auto;
+}
+.fallback #tour label {
+  font-size: 0;
+}
+.fallback #tour label:after {
+  content: "3D unavailable · Preview only · Use floor plan";
+  font-size: 11px;
+}
+.stage {
+  letter-spacing: 2px;
+}
+button:focus-visible {
+  outline: 3px solid #006376;
+}
+@media (max-width: 760px) {
+  #studio {
+    padding: 85px 4% 40px;
+  }
+  #tabs button {
+    padding: 9px 10px;
+  }
+  h2 {
+    font-size: 34px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics article {
+    padding: 13px;
+  }
+  .row {
+    gap: 7px;
+  }
+  .hero {
+    padding-top: max(80px, 11vh);
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  .columns aside {
+    padding: 14px;
+  }
+  header .btn {
+    white-space: nowrap;
+  }
+  .hero h1 {
+    margin: 9px 0;
+  }
+  .key {
+    line-height: 1.6;
+  }
+}
+@media (max-height: 650px) {
+  .hero p {
+    display: none;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 50px);
+  }
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .pass,
+  .pass * {
+    visibility: visible;
+  }
+  .pass {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+  }
+  main,
+  header,
+  #tabs,
+  .heading {
+    display: none;
+  }
+}
+.pass img {
+  height: auto;
+}
+.metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 680px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.pass h2,
+#title,
+td {
+  overflow-wrap: anywhere;
+}
+.pass h2 {
+  font-size: 32px;
+}
+#studio {
+  scroll-margin: 0;
+}
+#tour {
+  cursor: pointer;
+}
+.hero,
+.hero footer {
+  pointer-events: none;
+}
+.hero a {
+  pointer-events: auto;
+}
+[hidden] {
+  display: none !important;
+}
+.workspace #studio {
+  padding: 115px 6% 8vh;
+}
+.workspace .heading label {
+  font-size: 10px;
+}
+.workspace header {
+  position: fixed;
+}
+.banner,
+.passlayout,
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+.banner {
+  border-radius: 22px;
+  background: #40182a;
+  color: #fff4e5;
+  padding: 0 0 0 4%;
+  overflow: hidden;
+}
+.banner label,
+.banner .link {
+  color: #f2d2a2;
+}
+.banner img {
+  width: 100%;
+  height: 255px;
+  object-fit: cover;
+}
+.banner button {
+  color: #4b1829;
+  background: #fff2d9;
+}
+#newForm {
+  display: block;
+}
+.fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fields input {
+  display: block;
+  margin-top: 8px;
+}
+.choice {
+  display: block;
+  cursor: pointer;
+  font: 24px pf;
+  letter-spacing: 0;
+  color: #491027;
+}
+.choice input {
+  width: auto;
+  min-width: 0;
+  accent-color: #74203b;
+}
+.choice img {
+  margin-bottom: 12px;
+}
+.art {
+  height: auto;
+  aspect-ratio: 1.7;
+}
+.deck article:has(input:checked) {
+  box-shadow: inset 0 0 0 2px #863249;
+}
+#tabs button {
+  font-size: 14px;
+  padding: 12px 14px;
+}
+#details {
+  display: block;
+}
+.passlayout {
+  align-items: start;
+}
+.pass {
+  width: 100%;
+}
+.pass img {
+  height: auto;
+  width: auto;
+  max-width: 100%;
+}
+#thread {
+  max-height: 36vh;
+  overflow: auto;
+}
+#talk,
+#lookup {
+  margin: 22px 0;
+  gap: 6px;
+}
+.bubble {
+  padding: 10px 16px;
+  margin-left: auto;
+  width: fit-content;
+  background: #f4e7de;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+#modal {
+  max-height: 85vh;
+  overflow: auto;
+}
+.heading label {
+  overflow-wrap: anywhere;
+}
+#offer .metrics {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 760px) {
+  .banner,
+  .passlayout,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .banner {
+    padding: 18px;
+  }
+  .banner img {
+    height: 155px;
+    border-radius: 10px;
+  }
+  .workspace #studio {
+    padding: 90px 4% 40px;
+  }
+  nav {
+    display: none;
+  }
+  #newForm select {
+    margin-bottom: 12px;
+  }
+  .passlayout {
+    display: block;
+  }
+  header .brand {
+    font-size: 17px;
+  }
+  .heading a {
+    display: inline-block;
+  }
+  .pass small {
+    overflow-wrap: anywhere;
+  }
+}
+@media print {
+  .passlayout {
+    display: block;
+  }
+  .pass {
+    position: static;
+  }
+  body *:not(:has(.pass)):not(.pass):not(.pass *) {
+    display: none !important;
+  }
+  .workspace #studio {
+    padding: 0;
+  }
+}
+@media (max-width: 950px) {
+  .workspace .heading:before {
+    content: "";
+    display: none;
+  }
+}
+.fallback canvas {
+  background-image: var(--preview, url(/stage.webp));
+}
+.listings .art,
+.choice .art {
+  aspect-ratio: 1.14;
+  object-position: 50% 44%;
+}
+@media (max-width: 620px) {
+  .banner .row {
+    display: flex;
+  }
+  .banner .link {
+    margin-left: 0;
+  }
+  .heading h2 {
+    line-height: 1.2;
+  }
+}

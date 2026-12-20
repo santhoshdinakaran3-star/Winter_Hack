@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: MandapMind single-organiser winter wedding application
+Parameters:
+  ManagerHash:
+    Type: String
+    NoEcho: true
+    AllowedPattern: '[a-f0-9]{64}'
+Resources:
+  Events:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+  Web:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 40
+        ThrottlingRateLimit: 15
+  Planner:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .build/function/
+      Runtime: nodejs22.x
+      Handler: cloud.handler
+      Timeout: 26
+      MemorySize: 512
+      Environment:
+        Variables:
+          MM_TABLE: !Ref Events
+          MM_HASH: !Ref ManagerHash
+          BEDROCK_MODEL_ID: amazon.nova-lite-v1:0
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ['dynamodb:GetItem','dynamodb:PutItem','dynamodb:Scan']
+              Resource: !GetAtt Events.Arn
+            - Effect: Allow
+              Action: 'bedrock:InvokeModel'
+              Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-lite-v1:0'
+      Events:
+        Site:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Web
+            PayloadFormatVersion: '2.0'
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Planner}'
+      RetentionInDays: 7
+Outputs:
+  SiteUrl:
+    Value: !Sub 'https://${Web}.execute-api.${AWS::Region}.${AWS::URLSuffix}/events'
+  TableName:
+    Value: !Ref Events
